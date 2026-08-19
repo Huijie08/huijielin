@@ -327,6 +327,47 @@ const dismissalTypes = [
         cálculo mixto automáticamente según las fechas que introduzcas.
       </p>
 
+      <h2 class="mt-10 text-xl font-semibold text-white">Cómo se calcula, paso a paso</h2>
+      <ol class="mt-4 space-y-3 text-sm leading-relaxed text-neutral-300">
+        <li class="flex gap-3">
+          <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/10 text-xs font-medium text-emerald-400">1</span>
+          <span>Calcula tu <strong class="text-neutral-100">salario día</strong>: salario bruto anual (incluyendo pagas extra) dividido entre 365.</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/10 text-xs font-medium text-emerald-400">2</span>
+          <span>Multiplica ese salario día por los <strong class="text-neutral-100">días de indemnización por año trabajado</strong> que corresponden a tu tipo de despido (33, 20 o 12 días).</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/10 text-xs font-medium text-emerald-400">3</span>
+          <span>Aplica el <strong class="text-neutral-100">tope legal</strong> en mensualidades si tu antigüedad es alta.</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/10 text-xs font-medium text-emerald-400">4</span>
+          <span>Súmale el resto del finiquito: salario pendiente, vacaciones no disfrutadas y la parte proporcional de pagas extra.</span>
+        </li>
+      </ol>
+
+      <h2 class="mt-10 text-xl font-semibold text-white">Ejemplo práctico</h2>
+      <div class="mt-4 rounded-xl border border-neutral-800 bg-neutral-900/40 p-5 text-sm leading-relaxed text-neutral-300">
+        <p>
+          Trabajador con salario bruto de <strong class="text-neutral-100">1.800 €/mes</strong> (14
+          pagas), contrato iniciado el <strong class="text-neutral-100">1 de marzo de 2020</strong> y
+          despido improcedente el <strong class="text-neutral-100">1 de marzo de 2026</strong> (6 años
+          de antigüedad, contrato posterior a 2012).
+        </p>
+        <ul class="mt-3 space-y-1.5 text-neutral-400">
+          <li>Salario anual: 1.800 € × 14 = 25.200 €</li>
+          <li>Salario día: 25.200 € / 365 ≈ 69,04 €</li>
+          <li>Indemnización: 69,04 € × 33 días × 6 años ≈ 13.670 €</li>
+          <li>Tope (24 mensualidades de 2.100 € prorrateados): 50.400 € — no se alcanza, así que se paga el importe calculado</li>
+        </ul>
+        <p class="mt-3">
+          A esos <strong class="text-neutral-100">≈13.670 €</strong> de indemnización se le suman el
+          salario pendiente, las vacaciones no disfrutadas y, si no están prorrateadas, la parte
+          proporcional de las pagas extra.
+        </p>
+      </div>
+
       <h2 class="mt-10 text-xl font-semibold text-white">Preguntas frecuentes</h2>
       <div class="mt-4 space-y-6">
         <div>
@@ -346,6 +387,22 @@ const dismissalTypes = [
           </p>
         </div>
         <div>
+          <h3 class="font-medium text-neutral-200">¿Cuándo tiene que pagarme la empresa el finiquito?</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-neutral-400">
+            La ley no fija un plazo exacto, pero lo habitual es que se abone el mismo día del
+            cese o en los días inmediatamente posteriores, junto con el certificado de empresa
+            necesario para tramitar el paro.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-medium text-neutral-200">¿Qué hago si no estoy de acuerdo con el finiquito?</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-neutral-400">
+            Puedes firmar el recibí "no conforme" indicándolo junto a tu firma, lo que te permite
+            reclamar después sin renunciar a tus derechos. Tienes hasta un año desde el cese para
+            reclamar cantidades y, si el despido es improcedente, 20 días hábiles para impugnarlo.
+          </p>
+        </div>
+        <div>
           <h3 class="font-medium text-neutral-200">¿Es vinculante este cálculo?</h3>
           <p class="mt-1.5 text-sm leading-relaxed text-neutral-400">
             No. Es una estimación orientativa. Convenios colectivos, pluses, complementos
@@ -357,6 +414,53 @@ const dismissalTypes = [
       </div>
     </section>
   </div>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: '¿El finiquito y la indemnización son lo mismo?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'No. El finiquito es la liquidación de salario, vacaciones y pagas extra pendientes, algo que se cobra siempre. La indemnización solo se paga cuando la causa de salida es un despido con derecho a compensación (improcedente u objetivo).',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: '¿Tributa el finiquito?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'El salario pendiente, las vacaciones y las pagas extra tributan como rendimiento del trabajo (IRPF y cotización a la Seguridad Social). La indemnización por despido está exenta de IRPF hasta 180.000 €.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: '¿Cuándo tiene que pagarme la empresa el finiquito?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'La ley no fija un plazo exacto, pero lo habitual es que se abone el mismo día del cese o en los días inmediatamente posteriores, junto con el certificado de empresa necesario para tramitar el paro.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: '¿Qué hago si no estoy de acuerdo con el finiquito?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Puedes firmar el recibí "no conforme" indicándolo junto a tu firma, lo que te permite reclamar después sin renunciar a tus derechos. Tienes hasta un año desde el cese para reclamar cantidades y, si el despido es improcedente, 20 días hábiles para impugnarlo.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: '¿Es vinculante este cálculo?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'No. Es una estimación orientativa. Convenios colectivos, pluses, complementos salariales variables o cláusulas específicas de tu contrato pueden cambiar el resultado real. Para tu caso concreto, consulta con un graduado social o abogado laboralista.',
+        },
+      },
+    ],
+  })} />
 </Layout>
 
 <script define:vars={{ dismissalTypes }}>

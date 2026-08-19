@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://huijielin.me/sitemap-index.xml
