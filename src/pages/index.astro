@@ -1,112 +1,42 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-const projects = [
+const tools = [
   {
-    name: 'Proyecto uno',
-    description: 'Reemplaza esto con una descripción breve del proyecto.',
-    link: '#',
-    tags: ['Astro', 'TypeScript'],
-  },
-  {
-    name: 'Proyecto dos',
-    description: 'Reemplaza esto con una descripción breve del proyecto.',
-    link: '#',
-    tags: ['React', 'Tailwind'],
-  },
-  {
-    name: 'Proyecto tres',
-    description: 'Reemplaza esto con una descripción breve del proyecto.',
-    link: '#',
-    tags: ['Node', 'API'],
+    name: 'Calculadora de finiquito e indemnización',
+    description:
+      'Calcula tu finiquito completo: salario pendiente, vacaciones no disfrutadas, pagas extra y la indemnización según el tipo de despido.',
+    href: '/calculadora-finiquito',
   },
 ];
 ---
 
-<Layout title="Huijie Lin — Portafolio">
-  <div class="mx-auto max-w-3xl px-6 py-24 sm:py-32">
-    <!-- Hero -->
-    <section class="mb-24">
-      <p class="mb-4 text-sm font-medium tracking-wide text-neutral-400 uppercase">Hola, soy</p>
-      <h1 class="text-4xl font-semibold tracking-tight text-white sm:text-6xl">
-        Huijie Lin
-      </h1>
-      <p class="mt-6 max-w-xl text-lg text-neutral-400">
-        Reemplaza este párrafo con una frase corta sobre a qué te dedicas y qué te apasiona.
-      </p>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <a
-          href="#projects"
-          class="rounded-full bg-white px-5 py-2.5 text-sm font-medium text-neutral-950 transition hover:bg-neutral-200"
-        >
-          Ver proyectos
-        </a>
-        <a
-          href="#contact"
-          class="rounded-full border border-neutral-700 px-5 py-2.5 text-sm font-medium text-white transition hover:border-neutral-500"
-        >
-          Contacto
-        </a>
-      </div>
-    </section>
+<Layout
+  title="Herramientas gratuitas — huijielin.me"
+  description="Calculadoras y herramientas online gratuitas, rápidas y sin registro."
+>
+  <div class="mx-auto max-w-3xl px-6 py-20 sm:py-28">
+    <h1 class="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+      Herramientas gratuitas
+    </h1>
+    <p class="mt-4 max-w-xl text-neutral-400">
+      Calculadoras rápidas, sin registro y sin complicaciones.
+    </p>
 
-    <!-- About -->
-    <section class="mb-24">
-      <h2 class="mb-4 text-sm font-medium tracking-wide text-neutral-400 uppercase">Sobre mí</h2>
-      <p class="max-w-xl leading-relaxed text-neutral-300">
-        Escribe aquí un par de párrafos contando tu experiencia, tu formación y qué tipo de
-        proyectos te interesan. Este es solo un texto de ejemplo — edítalo en
-        <code class="rounded bg-neutral-900 px-1.5 py-0.5 text-sm text-neutral-200">src/pages/index.astro</code>.
-      </p>
-    </section>
-
-    <!-- Projects -->
-    <section id="projects" class="mb-24">
-      <h2 class="mb-8 text-sm font-medium tracking-wide text-neutral-400 uppercase">Proyectos</h2>
-      <div class="grid gap-6 sm:grid-cols-2">
-        {
-          projects.map((project) => (
-            <a
-              href={project.link}
-              class="group rounded-2xl border border-neutral-800 p-6 transition hover:border-neutral-600 hover:bg-neutral-900/50"
-            >
-              <h3 class="font-medium text-white transition group-hover:text-neutral-200">
-                {project.name}
-              </h3>
-              <p class="mt-2 text-sm text-neutral-400">{project.description}</p>
-              <div class="mt-4 flex flex-wrap gap-2">
-                {project.tags.map((tag) => (
-                  <span class="rounded-full bg-neutral-900 px-2.5 py-1 text-xs text-neutral-400">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </a>
-          ))
-        }
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact">
-      <h2 class="mb-4 text-sm font-medium tracking-wide text-neutral-400 uppercase">Contacto</h2>
-      <p class="max-w-xl text-neutral-300">
-        ¿Quieres hablar? Escríbeme a
-        <a
-          href="mailto:tu-email@huijielin.me"
-          class="text-white underline underline-offset-4 hover:text-neutral-300"
-        >
-          tu-email@huijielin.me
-        </a>
-        o encuéntrame en
-        <a
-          href="https://github.com/huijie08"
-          class="text-white underline underline-offset-4 hover:text-neutral-300"
-        >
-          GitHub
-        </a>.
-      </p>
-      <p class="mt-16 text-sm text-neutral-600">© {new Date().getFullYear()} Huijie Lin</p>
-    </section>
+    <div class="mt-12 grid gap-4">
+      {
+        tools.map((tool) => (
+          <a
+            href={tool.href}
+            class="group rounded-2xl border border-neutral-800 p-6 transition hover:border-neutral-600 hover:bg-neutral-900/50"
+          >
+            <h2 class="font-medium text-white transition group-hover:text-neutral-200">
+              {tool.name}
+            </h2>
+            <p class="mt-2 text-sm text-neutral-400">{tool.description}</p>
+          </a>
+        ))
+      }
+    </div>
   </div>
 </Layout>
